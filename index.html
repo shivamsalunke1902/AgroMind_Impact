@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroMind - Smart Farming Intelligence Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #F0F2EF;
+            color: #2E4636;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+            padding: 1.5rem;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.1);
+        }
+        .flow-step {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+        .flow-line::after {
+            content: '→';
+            font-size: 2rem;
+            color: #A2AF9F;
+            margin: 0 1rem;
+        }
+         @media (max-width: 767px) {
+            .flow-step {
+                flex-direction: column;
+            }
+            .flow-line::after {
+                content: '↓';
+                margin: 1rem 0;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="text-center py-12 px-4 bg-white">
+        <h1 class="text-4xl md:text-5xl font-bold text-[#2E4636]">AgroMind</h1>
+        <p class="text-lg md:text-xl mt-2 text-[#577850]">The Smart Farming Intelligence Platform</p>
+        <p class="max-w-3xl mx-auto mt-4 text-base text-[#2E4636]">Transforming agriculture with data-driven insights to boost yield, optimize resources, and secure a sustainable future for farming communities.</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section class="text-center mb-16">
+             <div class="bg-white rounded-lg shadow-lg p-8 max-w-md mx-auto">
+                <p class="text-2xl font-semibold text-[#577850]">Average Increase in Farm Profits</p>
+                <p class="text-7xl font-bold text-[#2E4636] my-4">28%</p>
+                <p class="text-md text-[#2E4636]">Achieved within the first two years of adoption by leveraging AgroMind's integrated intelligence platform.</p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">Our Core Impact</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="stat-card">
+                    <div class="text-5xl mb-4">🌱</div>
+                    <h3 class="text-xl font-bold mb-2">Higher Yields</h3>
+                    <p>Boost crop yield significantly with intelligent, data-driven crop selection and real-time health monitoring.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="text-5xl mb-4">💧</div>
+                    <h3 class="text-xl font-bold mb-2">Cost Savings</h3>
+                    <p>Drastically cut costs on water and fertilizers by applying them precisely when and where they're needed most.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="text-5xl mb-4">📦</div>
+                    <h3 class="text-xl font-bold mb-2">Less Wastage</h3>
+                    <p>Minimize post-harvest losses with timely alerts on optimal storage conditions, ensuring more of your hard work reaches the market.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="text-5xl mb-4">📈</div>
+                    <h3 class="text-xl font-bold mb-2">Higher Profits</h3>
+                    <p>Our AI-powered market price predictions help you sell your produce at the most profitable time.</p>
+                </div>
+                <div class="stat-card">
+                    <div class="text-5xl mb-4">🤖</div>
+                    <h3 class="text-xl font-bold mb-2">Instant Support</h3>
+                    <p>Get instant, reliable answers to your farming questions anytime with our 24/7 AgriChatbot.</p>
+                </div>
+                 <div class="stat-card">
+                    <div class="text-5xl mb-4">👩‍🌾</div>
+                    <h3 class="text-xl font-bold mb-2">Community Growth</h3>
+                    <p>Empowering a network of informed farmers by providing access to critical data and modern technology.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-lg p-6 md:p-8 mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2">Yield and Profitability Growth</h2>
+            <p class="text-center max-w-2xl mx-auto mb-8">AgroMind's recommendations directly correlate with increased crop yields and higher profit margins. The platform helps farmers make more informed decisions, leading to exponential growth over time.</p>
+            <div class="chart-container h-80 md:h-96">
+                <canvas id="yieldProfitChart"></canvas>
+            </div>
+        </section>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 mb-16">
+            <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-2">Smart Resource Management</h2>
+                <p class="text-center max-w-2xl mx-auto mb-8">By optimizing resource allocation, AgroMind significantly reduces operational costs compared to traditional farming methods, leading to direct savings for the farmer.</p>
+                <div class="chart-container h-80 md:h-96">
+                    <canvas id="costSavingsChart"></canvas>
+                </div>
+            </section>
+            
+            <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+                <h2 class="text-3xl font-bold text-center mb-2">Market Price Prediction Accuracy</h2>
+                 <p class="text-center max-w-2xl mx-auto mb-8">Our AI model analyzes market trends to forecast crop prices with high accuracy, empowering farmers to sell their produce at the most opportune and profitable moments.</p>
+                <div class="chart-container h-80 md:h-96">
+                    <canvas id="marketPriceChart"></canvas>
+                </div>
+            </section>
+        </div>
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-8">The AgroMind Workflow</h2>
+            <div class="flex flex-col md:flex-row justify-center items-center text-center">
+                <div class="flow-step">
+                    <div class="stat-card w-48 h-48 flex flex-col justify-center">
+                        <div class="text-4xl mb-2">📊</div>
+                        <h4 class="font-bold">Input Data</h4>
+                        <p class="text-sm">Farmer provides soil & crop data.</p>
+                    </div>
+                </div>
+                <div class="flow-step flow-line">
+                    <div class="stat-card w-48 h-48 flex flex-col justify-center">
+                        <div class="text-4xl mb-2">🧠</div>
+                        <h4 class="font-bold">AI Analysis</h4>
+                        <p class="text-sm">AgroMind processes the information.</p>
+                    </div>
+                </div>
+                <div class="flow-step flow-line">
+                    <div class="stat-card w-48 h-48 flex flex-col justify-center">
+                        <div class="text-4xl mb-2">💡</div>
+                        <h4 class="font-bold">Get Insights</h4>
+                        <p class="text-sm">Actionable advice is generated.</p>
+                    </div>
+                </div>
+                <div class="flow-step">
+                    <div class="stat-card w-48 h-48 flex flex-col justify-center">
+                        <div class="text-4xl mb-2">✅</div>
+                        <h4 class="font-bold">Implement</h4>
+                        <p class="text-sm">Farmer applies recommendations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+         <section class="bg-white rounded-lg shadow-lg p-6 md:p-8">
+            <h2 class="text-3xl font-bold text-center mb-2">Farming for a Sustainable Future</h2>
+            <p class="text-center max-w-2xl mx-auto mb-8">AgroMind is committed to promoting eco-friendly practices that enhance soil health, conserve water, and contribute to long-term food security.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                <div class="chart-container h-72">
+                    <canvas id="sustainabilityChart"></canvas>
+                </div>
+                <div class="text-center md:text-left">
+                    <div class="mb-4">
+                        <h4 class="text-xl font-bold text-[#577850]">🌍 Championing Sustainability</h4>
+                        <p>Our platform helps farmers adopt practices that are not only profitable but also environmentally responsible, securing the health of our planet for future generations.</p>
+                    </div>
+                     <div>
+                        <h4 class="text-xl font-bold text-[#577850]">🤝 Building Stronger Communities</h4>
+                        <p>By increasing the efficiency and profitability of small farms, we empower rural communities, fostering economic stability and growth from the ground up.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-8 mt-12 bg-[#D6CDBF]">
+        <p class="text-[#2E4636]">&copy; 2025 AgroMind. All Rights Reserved.</p>
+        <p class="text-[#577850]">Join the smart farming revolution today.</p>
+    </footer>
+
+    <script>
+        const FONT_COLOR = '#2E4636';
+        const GRID_COLOR = '#A2AF9F';
+        const CHART_COLORS = ['#577850', '#A2AF9F', '#D6CDBF', '#2E4636'];
+
+        function wrapLabel(label, maxWidth) {
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = words[0];
+
+            for (let i = 1; i < words.length; i++) {
+                if (currentLine.length + words[i].length + 1 < maxWidth) {
+                    currentLine += ' ' + words[i];
+                } else {
+                    lines.push(currentLine);
+                    currentLine = words[i];
+                }
+            }
+            lines.push(currentLine);
+            return lines;
+        }
+
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            return Array.isArray(label) ? label.join(' ') : label;
+        };
+        
+        const defaultChartOptions = {
+            maintainAspectRatio: false,
+            responsive: true,
+            plugins: {
+                legend: {
+                    labels: { color: FONT_COLOR }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: tooltipTitleCallback
+                    }
+                }
+            },
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    ticks: { color: FONT_COLOR },
+                    grid: { color: GRID_COLOR }
+                },
+                x: {
+                    ticks: { color: FONT_COLOR },
+                    grid: { display: false }
+                }
+            }
+        };
+
+        const yieldProfitCtx = document.getElementById('yieldProfitChart').getContext('2d');
+        new Chart(yieldProfitCtx, {
+            type: 'bar',
+            data: {
+                labels: ['2021', '2022', '2023', '2024', '2025 (Projected)'],
+                datasets: [{
+                    label: 'Crop Yield (in tons)',
+                    data: [100, 115, 135, 150, 170],
+                    backgroundColor: CHART_COLORS[0],
+                    yAxisID: 'y',
+                }, {
+                    label: 'Profit Margin (%)',
+                    data: [15, 18, 22, 25, 30],
+                    type: 'line',
+                    borderColor: CHART_COLORS[3],
+                    backgroundColor: CHART_COLORS[3],
+                    yAxisID: 'y1',
+                }]
+            },
+            options: {
+                ...defaultChartOptions,
+                scales: {
+                     y: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Crop Yield (tons)', color: FONT_COLOR },
+                        ticks: { color: FONT_COLOR },
+                        grid: { color: GRID_COLOR }
+                    },
+                    y1: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Profit Margin (%)', color: FONT_COLOR },
+                        ticks: { color: FONT_COLOR },
+                        grid: { display: false },
+                    },
+                    x: { ticks: { color: FONT_COLOR }, grid: { display: false } }
+                }
+            }
+        });
+        
+        const costSavingsCtx = document.getElementById('costSavingsChart').getContext('2d');
+        new Chart(costSavingsCtx, {
+            type: 'bar',
+            data: {
+                labels: ['Water Savings', 'Fertilizer Savings', 'Pesticide Savings'],
+                datasets: [{
+                    label: 'Cost Reduction (%)',
+                    data: [25, 20, 15],
+                    backgroundColor: [CHART_COLORS[0], CHART_COLORS[1], CHART_COLORS[2]],
+                }]
+            },
+             options: {
+                ...defaultChartOptions,
+                indexAxis: 'y',
+                 plugins: {
+                    legend: { display: false },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                },
+             }
+        });
+
+        const marketPriceCtx = document.getElementById('marketPriceChart').getContext('2d');
+        new Chart(marketPriceCtx, {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'AgroMind Predicted Price',
+                    data: [1.5, 1.6, 1.8, 1.7, 1.9, 2.1],
+                    borderColor: CHART_COLORS[3],
+                    backgroundColor: CHART_COLORS[3],
+                    tension: 0.3
+                }, {
+                    label: 'Actual Market Price',
+                    data: [1.48, 1.62, 1.85, 1.68, 1.93, 2.08],
+                    borderColor: CHART_COLORS[0],
+                    backgroundColor: CHART_COLORS[0],
+                    tension: 0.3
+                }]
+            },
+            options: defaultChartOptions
+        });
+
+        const sustainabilityCtx = document.getElementById('sustainabilityChart').getContext('2d');
+        const sustainabilityLabels = ['Reduced Water Usage', 'Lower Carbon Footprint', 'Improved Soil Health'];
+        new Chart(sustainabilityCtx, {
+            type: 'doughnut',
+            data: {
+                labels: sustainabilityLabels.map(label => wrapLabel(label, 16)),
+                datasets: [{
+                    label: 'Contribution to Sustainability',
+                    data: [40, 35, 25],
+                    backgroundColor: [CHART_COLORS[0], CHART_COLORS[1], CHART_COLORS[2]],
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                maintainAspectRatio: false,
+                responsive: true,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: { color: FONT_COLOR }
+                    },
+                    tooltip: { callbacks: { title: tooltipTitleCallback } }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
